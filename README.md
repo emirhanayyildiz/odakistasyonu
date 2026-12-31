@@ -1,16 +1,27 @@
-# odakistasyonu
-# Odakİstasyonu — Pomodoro Zamanlayıcı & Canlı Ambiyans Ses Stüdyosu
+# Focus Station — Pomodoro Timer & Ambient Audio Studio
 
-Derin odaklanma zamanlayıcısı, oturum görev takip listesi ve hiçbir harici ses dosyası kullanmadan Web Audio API ile gerçek zamanlı doğa/beyaz gürültü üreten tek dosyalık verimlilik uygulaması.
+Focus Station is a browser-based productivity tool combining a Pomodoro timer, session task list, and real-time ambient audio synthesis. It generates audio with the Web Audio API instead of relying on external sound files.
 
-## Özellikler
-- **Görsel Dairesel Pomodoro Zamanlayıcı:** 25 dk Odaklanma, 5 dk Kısa Mola ve 15 dk Uzun Mola modları; tamamlanan oturum ve toplam çalışma dakikası istatistiklerini `localStorage` üzerinde tutar.
-- **Sıfır MP3 — Canlı Ses Sentezleyici Mikser:** Yağmur, Okyanus Dalgası (LFO modülasyonlu), Uzay Gemisi Uğultusu ve Kahverengi Gürültü kanallarını matematiksel olarak sentezler ve birbirine karıştırmanıza imkân tanır.
-- **Oturum Görev Yöneticisi:** Çalışma hedeflerini ekleme, tamamlama ve kalıcı olarak saklama desteği sunar.
-- **Tek Dosya & Sıfır Bağımlılık:** Harici kütüphane gerektirmez; doğrudan tarayıcıda ve GitHub Pages üzerinde çalışır.
+## Features
 
-## GitHub Pages Üzerinde Yayınlama
-1. GitHub hesabınızda yeni bir **Public** repository (depo) oluşturun.
-2. İndirdiğiniz `odak-istasyonu-pomodoro.html` dosyasını bu depoya yükleyin (ana sayfada doğrudan açılması için `index.html` olarak yeniden adlandırabilirsiniz).
-3. Depo ayarlarından **Settings > Pages** sekmesine gidin.
-4. **Source** kısmından `Deploy from a branch`, dal olarak `main` seçip **Save** butonuna tıklayın.
+- **Pomodoro timer:** Focus, short-break, and long-break sessions.
+- **Session tracking:** Keeps completed-session and focus-time statistics in browser `localStorage`.
+- **Ambient audio mixer:** Generates rain, ocean-like ambience, spacecraft hum, and brown noise.
+- **Task list:** Add, complete, and manage tasks during a session.
+- **Single-file experience:** No external libraries or package installation required.
+
+## Technology
+
+HTML5 · CSS · JavaScript · Web Audio API · localStorage
+
+## Run locally
+
+Open the application HTML file in a modern browser. Audio playback may require an initial user interaction due to browser audio policies.
+
+## Deploy with GitHub Pages
+
+Place the application entry file at the repository root as `index.html`, then enable GitHub Pages from **Settings → Pages**.
+
+## Developer
+
+Created by [Emirhan Ayyıldız](https://github.com/emirhanayyildiz).
