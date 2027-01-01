@@ -540,8 +540,17 @@
         let timerInterval = null;
         let currentModeMins = 25;
 
-        let stats = JSON.parse(localStorage.getItem("odak_stats") || '{"sessions":0,"minutes":0}');
-        document.getElementById("sessionCount").textContent = stats.sessions;
+        let stats = { sessions: 0, minutes: 0 };
+        try {
+            const storedStats = JSON.parse(localStorage.getItem("odak_stats") || "null");
+            if (storedStats && typeof storedStats === "object") {
+                stats.sessions = Number.isSafeInteger(storedStats.sessions) && storedStats.sessions >= 0 ? storedStats.sessions : 0;
+                stats.minutes = Number.isSafeInteger(storedStats.minutes) && storedStats.minutes >= 0 ? storedStats.minutes : 0;
+            }
+        } catch {
+            stats = { sessions: 0, minutes: 0 };
+        }
+        document.getElementById("sessionCount").textContent = String(stats.sessions);
         document.getElementById("totalMinutes").textContent = `${stats.minutes} dk`;
 
         function updateDisplay() {
@@ -616,23 +625,41 @@
         const taskForm = document.getElementById("taskForm");
         const taskInput = document.getElementById("taskInput");
         const taskList = document.getElementById("taskList");
-        let tasks = JSON.parse(localStorage.getItem("odak_tasks") || '[{"text":"GitHub projesini yayına al","done":false}]');
+        const defaultTasks = [{ text: "GitHub projesini yayına al", done: false }];
+        let tasks = defaultTasks;
+        try {
+            const storedTasks = JSON.parse(localStorage.getItem("odak_tasks") || "null");
+            if (Array.isArray(storedTasks)) {
+                tasks = storedTasks
+                    .filter(task => task && typeof task.text === "string")
+                    .map(task => ({ text: task.text.slice(0, 240), done: task.done === true }));
+            }
+        } catch {
+            tasks = defaultTasks;
+        }
 
         function saveAndRenderTasks() {
             localStorage.setItem("odak_tasks", JSON.stringify(tasks));
-            taskList.innerHTML = "";
+            taskList.replaceChildren();
             tasks.forEach((t, idx) => {
                 const row = document.createElement("div");
                 row.className = "task-row" + (t.done ? " done" : "");
-                row.innerHTML = `<span>${t.done ? "☑" : "☐"} ${t.text}</span><button class="del-task" title="Sil">✕</button>`;
-                row.querySelector("span").addEventListener("click", () => {
+                const label = document.createElement("span");
+                label.textContent = `${t.done ? "☑" : "☐"} ${t.text}`;
+                label.addEventListener("click", () => {
                     tasks[idx].done = !tasks[idx].done;
                     saveAndRenderTasks();
                 });
-                row.querySelector(".del-task").addEventListener("click", () => {
+                const removeButton = document.createElement("button");
+                removeButton.className = "del-task";
+                removeButton.title = "Sil";
+                removeButton.type = "button";
+                removeButton.textContent = "✕";
+                removeButton.addEventListener("click", () => {
                     tasks.splice(idx, 1);
                     saveAndRenderTasks();
                 });
+                row.append(label, removeButton);
                 taskList.appendChild(row);
             });
         }
