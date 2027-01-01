@@ -540,8 +540,17 @@
         let timerInterval = null;
         let currentModeMins = 25;
 
-        let stats = JSON.parse(localStorage.getItem("odak_stats") || '{"sessions":0,"minutes":0}');
-        document.getElementById("sessionCount").textContent = stats.sessions;
+        let stats = { sessions: 0, minutes: 0 };
+        try {
+            const storedStats = JSON.parse(localStorage.getItem("odak_stats") || "null");
+            if (storedStats && typeof storedStats === "object") {
+                stats.sessions = Number.isSafeInteger(storedStats.sessions) && storedStats.sessions >= 0 ? storedStats.sessions : 0;
+                stats.minutes = Number.isSafeInteger(storedStats.minutes) && storedStats.minutes >= 0 ? storedStats.minutes : 0;
+            }
+        } catch {
+            stats = { sessions: 0, minutes: 0 };
+        }
+        document.getElementById("sessionCount").textContent = String(stats.sessions);
         document.getElementById("totalMinutes").textContent = `${stats.minutes} dk`;
 
         function updateDisplay() {
